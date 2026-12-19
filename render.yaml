@@ -1,0 +1,20 @@
+# Render Blueprint: one free web service that runs the API and serves the website.
+# Render asks for the two secret values (sync: false) when you create it.
+services:
+  - type: web
+    name: mediscan
+    runtime: node
+    plan: free
+    region: singapore   # closest Render region to India; pick Neon's Singapore region too
+    buildCommand: npm ci --include=dev && npm run build && cd backend && npm ci --omit=dev
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/engines
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
